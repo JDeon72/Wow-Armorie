@@ -1,0 +1,417 @@
+# ForeverCharacterExport 0.3.0 | WoW 1.60.1 (build 70938, interface 16001)
+# captured 2026-11-17 06:59:37 (client local) | epoch 1794895177
+# addon runtime-verified: false
+# tags: <empty> = the API answered with a real empty value | <not_collected: why> = could not be read, NOT proof of none | <unsupported>/<restricted>/<error> = see reason | [stale ...] = saved earlier, not live
+
+## character  [api ok=66 empty=1 not_read=2]
+-- identity
+name: Katet
+realm: CAMWOW EU4 Realm 5 PvE
+realm (normalized): CAMWOWEU4Realm5PvE
+race: Gnome (token Gnome, id 7)
+class: Prêtresse (token PRIEST, id 5)
+sex: 3 (raw UnitSex; the declared enum is 0=Male 1=Female 2=None 3=Both 4=Neutral, older clients use 2=Male 3=Female; mapping unverified on this build)
+faction: Alliance (localized Alliance)
+level: 12
+game locale: frFR
+-- experience and money
+xp: 1192 / 10100 (11.80%)
+xp to next level: 8908
+rested xp: 606 (6.00% of this level)
+resting: true
+money: 0g 7s 17c
+money (raw copper): 717
+-- location
+zone: Dun Morogh
+subzone: Distillerie Thunderbrew
+real zone: Dun Morogh
+map ID: 1426
+map name: Dun Morogh (type 3, parent map 1415)
+map position: x=47.32 y=52.21 (percent of the map above)
+bind location (hearthstone): Distillerie Thunderbrew
+-- vitals
+health: <restricted: API returned a secret or inaccessible value [UnitHealth]>
+health max: 267
+primary power type: 0 (token MANA)
+primary power: <restricted: API returned a secret or inaccessible value [UnitPower]>
+primary power max: 629
+-- guild
+in guild: false
+guild: <empty: IsInGuild returned false [GetGuildInfo]>
+-- combat state
+in combat (lockdown): false
+in combat (unit): false
+-- played time
+played total: 0d 10h 27m 32s (37652 seconds) [live: TIME_PLAYED_MSG received this session, 48s ago]
+played this level: 0d 0h 12m 37s (757 seconds) [live: TIME_PLAYED_MSG received this session, 48s ago]
+played request: requested at login
+-- primary stats (UnitStat: effective, base, posBuff, negBuff)
+strength: effective=17 base=17 posBuff=0 negBuff=0 [UnitStat index 1 via LE_UNIT_STAT_STRENGTH]
+agility: effective=26 base=26 posBuff=0 negBuff=0 [UnitStat index 2 via LE_UNIT_STAT_AGILITY]
+stamina: effective=29 base=29 posBuff=6 negBuff=0 [UnitStat index 3 via LE_UNIT_STAT_STAMINA]
+intellect: effective=43 base=43 posBuff=5 negBuff=0 [UnitStat index 4 via LE_UNIT_STAT_INTELLECT]
+spirit: effective=42 base=42 posBuff=5 negBuff=0 [UnitStat index 5 via LE_UNIT_STAT_SPIRIT]
+-- attack and armor
+armor: effective=144 baseline=0 real=144 bonus=144
+defense skill: base=55 modifier=0
+melee attack power: effective=21 base=7 posBuff=14 negBuff=0
+ranged attack power: effective=0 base=0 posBuff=0 negBuff=0
+melee damage: mainhand 6.15-9.15, offhand 2-2, physical bonus +0/0, multiplier 1
+ranged damage: 15-27.50, speed 1.50, bonus +5/0, multiplier 1
+attack speed: mainhand=2.10 offhand=<nil> ranged=1.50
+-- crit, hit, haste
+crit melee: 4.10%
+crit ranged: 5.18%
+crit spell: 5.31%
+hit melee: 0.00% (rating bonus 0.00% + modifier 0.00%)
+hit ranged: 0.00% (rating bonus 0.00% + modifier 0.00%)
+hit spell: 0.00% (rating bonus 0.00% + modifier 0.00%)
+haste melee: 0.00%
+haste ranged: 0.00% (base 0.00% + quiver 0.00%)
+haste spell: 0.00%
+expertise: mainhand=0.00% offhand=0.00% ranged=0.00%
+armor penetration: 0
+-- avoidance
+dodge: 5.06%
+parry: 0.00%
+block: 0.00%
+-- spell and mana
+spell power by school (school index=bonus): 2=5 3=5 4=5 5=5 6=5 7=5
+spell healing: 9
+spell penetration: 0
+mana regen: base=10.50 casting=0.00 (per second)
+
+## equipment  [api ok=122 empty=0 not_read=2]
+ranged slot shown: true
+ammo needed: true
+uses ammo: false
+has relic slot: false
+summary: equipped 11/19 slots, empty 8, unresolved 0; lowest durability 44% (Feet); broken items 0; durability read for 8 items
+Head (HeadSlot, slot 1): <empty slot>
+Neck (NeckSlot, slot 2): <empty slot>
+Shoulder (ShoulderSlot, slot 3): <empty slot>
+Back (BackSlot, slot 15): Cape en lin renforcé (2580)  quality=2 (Uncommon)  ilvl=12  durability=none reported (item may not have durability)  type=Armure/Tissu INVTYPE_CLOAK
+Chest (ChestSlot, slot 5): Robe blanche en lin (6241)  quality=2 (Uncommon)  ilvl=10  durability=32/45 (71%)  type=Armure/Tissu INVTYPE_ROBE
+Shirt (ShirtSlot, slot 4): Chemise de néophyte (53)  quality=1 (Common)  ilvl=1  durability=none reported (item may not have durability)  type=Armure/Divers INVTYPE_BODY
+Tabard (TabardSlot, slot 19): <empty slot>
+Wrist (WristSlot, slot 9): Brassards verts en lin (4308)  quality=2 (Uncommon)  ilvl=12  durability=16/16 (100%)  type=Armure/Tissu INVTYPE_WRIST
+Hands (HandsSlot, slot 10): Gants en lin épais (4307)  quality=2 (Uncommon)  ilvl=10  durability=14/16 (87%)  type=Armure/Tissu INVTYPE_HAND
+Waist (WaistSlot, slot 6): Écharpe ardente de novice (253887)  quality=3 (Rare)  ilvl=15  durability=19/20 (95%)  type=Armure/Tissu INVTYPE_WAIST
+Legs (LegsSlot, slot 7): Pantalon perlé de la chouette (14090)  quality=2 (Uncommon)  ilvl=11  durability=18/35 (51%)  type=Armure/Tissu INVTYPE_LEGS
+Feet (FeetSlot, slot 8): Chaussures râpées (1374)  quality=0 (Poor)  ilvl=4  durability=8/18 (44%)  type=Armure/Tissu INVTYPE_FEET
+Finger 1 (Finger0Slot, slot 11): Manchettes d’Avala (286737)  quality=1 (Common)  ilvl=8  durability=none reported (item may not have durability)  type=Armure/Divers INVTYPE_FINGER
+Finger 2 (Finger1Slot, slot 12): <empty slot>
+Trinket 1 (Trinket0Slot, slot 13): <empty slot>
+Trinket 2 (Trinket1Slot, slot 14): <empty slot>
+Main hand (MainHandSlot, slot 16): Marteau de Courbenclume (2048)  quality=1 (Common)  ilvl=5  durability=27/30 (90%)  type=Arme/Masses à une main INVTYPE_WEAPONMAINHAND
+Off hand (SecondaryHandSlot, slot 17): <empty slot>
+Ranged/Relic (RangedSlot, slot 18): Baguette magique inférieure (11287)  quality=2 (Uncommon)  ilvl=15  durability=34/35 (97%)  type=Arme/Baguettes INVTYPE_RANGEDRIGHT
+Ammo (AmmoSlot, slot 0): <not_collected: item link unavailable> (0)  quality=<not_collected: API returned no value; readiness/availability unresolved [GetInventoryItemQuality]>  count=1
+note: the ammo slot count may be the same arrows as the bags 'ammo:' total; do not add them
+
+## bags  [api ok=134 empty=0 not_read=0]
+bag ids scanned: 0..5 + keyring -1 (not counted in slot totals) [range from Constants.InventoryConstants NumBagSlots+NumReagentBagSlots]
+slots: 29 free / 50 total (21 used)
+ammo: none in bags (every item type classified; none is a projectile)
+items (19 types in 21 stacks, sorted by name):
+- Baguette flamboyante (5212) x1
+- Brouet de trotteur (5477) x3
+- Bâtonnet runique en cuivre (6218) x1
+- Canne à pêche (6256) x1
+- Coupon pour des bons gratuits (19338) x1
+- Eau de source (159) x8
+- Etoffe de lin (2589) x8
+- Granule de magie (247786) x5
+- Lutjan de 10 livres (6292) x1
+- Lutjan à longue mâchoire (4592) x49
+- Malachite (774) x1
+- Oeil ténébreux (1210) x1
+- Parchemin d'esprit (1181) x4
+- Parchemin de Protection (3013) x1
+- Petite sacoche marron (4496) x1
+- Pierre de foyer (6948) x1
+- Potion de soins mineure (118) x2
+- Rapport de Senir (2628) x1
+- Thon arc-en-ciel (5095) x9
+### Bag 0 [Backpack] "Sac à dos" | size 20 | free 18
+  [1] Coupon pour des bons gratuits (19338) x1 quality=1
+  [7] Rapport de Senir (2628) x1 quality=1
+  empty slots (18): 2-6,8-20
+### Bag 1 [Bag_1] "Sac à loquet en canevas" | bag item: Sac à loquet en canevas (277977) | size 6 | free 1
+  [1] Lutjan à longue mâchoire (4592) x20 quality=1
+  [2] Lutjan à longue mâchoire (4592) x10 quality=1
+  [3] Thon arc-en-ciel (5095) x9 quality=1
+  [4] Brouet de trotteur (5477) x3 quality=1
+  [5] Lutjan à longue mâchoire (4592) x19 quality=1
+  empty slots (1): 6
+### Bag 2 [Bag_2] "Petite bourse bleue" | bag item: Petite bourse bleue (828) | size 6 | free 3
+  [1] Parchemin d'esprit (1181) x4 quality=1
+  [2] Parchemin de Protection (3013) x1 quality=1
+  [6] Potion de soins mineure (118) x2 quality=1
+  empty slots (3): 3-5
+### Bag 3 [Bag_3] "Sac en lin" | bag item: Sac en lin (4238) | size 6 | free 1
+  [1] Canne à pêche (6256) x1 quality=1
+  [2] Bâtonnet runique en cuivre (6218) x1 quality=1
+  [3] Baguette flamboyante (5212) x1 quality=2
+  [4] Pierre de foyer (6948) x1 quality=1
+  [5] Eau de source (159) x8 quality=1
+  empty slots (1): 6
+### Bag 4 [Bag_4] "Sac en lin" | bag item: Sac en lin (4238) | size 6 | free 2
+  [2] Petite sacoche marron (4496) x1 quality=1
+  [3] Lutjan de 10 livres (6292) x1 quality=1
+  [4] Oeil ténébreux (1210) x1 quality=2
+  [5] Malachite (774) x1 quality=2
+  empty slots (2): 1,6
+### Bag 5 [ReagentBag] "Sac de composants en lin" | bag item: Sac de composants en lin (253664) | size 6 | free 4
+  [3] Granule de magie (247786) x5 quality=1
+  [5] Etoffe de lin (2589) x8 quality=1
+  empty slots (4): 1-2,4,6
+### Bag -1 [Keyring] "Trousseau de clés" | size 32 | free 32
+  empty slots (32): 1-32
+
+## bank  [api ok=0 empty=0 not_read=1]
+bank: <not_collected: no snapshot stored yet; open the bank once>
+
+## quests  [api ok=36 empty=1 not_read=0]
+### Quest log
+log coverage: ok - visible quest rows match the API quest total (7 of 7); 5 header(s) collapsed in the UI, rows still returned (nothing expanded)
+quest slots: 7 used / 40 max (12 log entries including zone headers)
+#### Dun Morogh (1 quests, header collapsed in UI)
+- Les rapports (291) | level 10 | READY TO TURN IN | IsComplete=yes ReadyForTurnIn=yes
+    - [x] Livrer le rapport de Senir au Sénateur Barin Redstone à Forgefer. (1/1)
+#### Forgefer (1 quests, header collapsed in UI)
+- La foire de Sombrelune (7905) | level 60 | READY TO TURN IN | IsComplete=yes ReadyForTurnIn=yes
+    - [x] Donnez le Coupon pour des bons gratuits à Gelvas Grimgate, qui se trouve dans la foire de Sombrelune. (1/1)
+#### La salle des Thanes (1 quests, header collapsed in UI)
+- Incursion dans le Vieux Forgefer (96393) | level 16 | in progress | IsComplete=no ReadyForTurnIn=no
+    - [ ] Tête de Durgen Mornemartel : 0/1 (0/1)
+#### Loch Modan (3 quests, header collapsed in UI)
+- Chasse au rat (416) | level 11 | in progress | IsComplete=no ReadyForTurnIn=no
+    - [ ] Oreille de Rat des tunnels : 0/12 (0/12)
+- À la défense des terres du roi (224) | level 12 | in progress | IsComplete=no ReadyForTurnIn=no
+    - [ ] Trogg Brisepierre : 0/10 /4personnage tué:personnages tués; (0/10)
+    - [ ] Eclaireur Brisepierre : 0/10 /4personnage tué:personnages tués; (0/10)
+- La mission du Montagnard Foudrepique (1339) | level 15 | READY TO TURN IN | IsComplete=yes ReadyForTurnIn=yes
+    objectives: <empty: API returned an empty objective list for this quest [C_QuestLog.GetQuestObjectives]>
+#### Campement (1 quests, header collapsed in UI)
+- Introduction au camping : les premiers soins (96047) | level 6 | in progress | IsComplete=no ReadyForTurnIn=no
+    - [ ] Atteindre une compétence de 20 en secourisme (1/1)
+### Completed quests
+completed quests: 112 ids
+completed coverage: unverified - client-side completed-quest history; completeness not verified (a missing id is not proof of 'not done')
+completed ids (ascending):
+  170,179,182,183,218,233,234,282,287,310,311,312,313,314,315,317,318,319,320,384,400,413,414,420,432
+  433,2160,3361,3364,3365,5541,5625,5626,94817,94821,94822,94823,94824,94825,94826,95212,95213,95214,95998,96050,96056,96057,96059,96101,96102
+  96390,96391,96392,96408,96604,96605,96606,96607,96608,96626,96627,96628,96629,96630,96634,96638,96646,96652,96655,96656,96658,96659,96661,97277,97901
+  97904,97908,97917,97920,97924,97925,97929,97932,97936,97937,97940,97943,97949,97950,97953,97956,97960,97961,97967,97971,97972,97973,98284,98286,98289
+  98319,98321,98322,98323,98326,98574,99158,99159,99160,99161,99162,99582
+title lookup (C_QuestLog.GetTitleForQuestID): partial - 0 of 112 ids returned a title; 112 returned none (cache cold or unknown), 0 restricted/error
+completed (with titles known) 0 of 112:
+ids without a title (112): 170,179,182,183,218,233,234,282,287,310,311,312,313,314,315,317,318,319,320,384,400,413,414,420,432,433,2160,3361,3364,3365,5541,5625,5626,94817,94821,94822,94823,94824,94825,94826,95212,95213,95214,95998,96050,96056,96057,96059,96101,96102
+
+## talents  [api ok=62 empty=0 not_read=0]
+active spec group: 1
+config: Prêtresse (config ID 6780444, type 4, trees {1114})
+uncommitted staged changes: false
+points: 2 spent / 1 available
+  tree 1114 currency {maxQuantity=3,quantity=1,spent=2,spentInTree=2,traitCurrencyID=3820}
+tree 1114: 53 nodes read (53 ok, 0 unreadable)
+purchased talents: 1 nodes
+  node 105850 rank 2/2: Spécialisation Baguette (spellID 14524) [entry 130579]
+
+## spells  [api ok=28 empty=0 not_read=0]
+skill lines: 4 reported, spells listed: 23, future (not learned, listed separately below): 0, off-spec skipped: 0, unreadable slots: 0
+note: an empty rank text means no rank, or spell data not loaded yet (the API cannot tell)
+### Général (skill line 1, 9 listed)
+  Attaque(id=6603), Eurêka !(Raciale,id=1259823), Maître de l'évasion(Raciale,id=20589), Tir(id=5019),
+  Esquiver(Passif,id=81,passive), Expertise en armurerie(id=1293712,passive), Langues(id=1293657,passive),
+  Pensée expansive(Raciale passive,id=20591,passive),
+  Spécialisation (Ingénierie)(Raciale passive,id=20593,passive)
+### Sacré (skill line 2, 7 listed)
+  Châtiment(Rang 1,id=585), Châtiment(Rang 2,id=591), Rénovation(Rang 1,id=139), Résurrection(Rang 1,id=2006),
+  Soins inférieurs(Rang 1,id=2050), Soins inférieurs(Rang 2,id=2052), Soins inférieurs(Rang 3,id=2053)
+### Magie de l'ombre (skill line 3, 4 listed)
+  Attaque mentale(Rang 1,id=8092), Mot de l'ombre : Douleur(Rang 1,id=589),
+  Mot de l'ombre : Douleur(Rang 2,id=594), Oubli(Rang 1,id=586)
+### Discipline (skill line 4, 3 listed)
+  Éclair déconcertant(id=1277455), Mot de pouvoir : Bouclier(Rang 1,id=17),
+  Mot de pouvoir : Robustesse(Rang 1,id=1243)
+not yet learned: none reported by the spellbook
+
+## pet  [api ok=5 empty=3 not_read=1]
+### Pet unit
+UnitExists('pet'): false
+pet unit: <empty: current pet unit absent; not a statement about owned pets>
+player class (UnitClassBase): PRIEST (classID 5)
+### Pet spellbook
+pet spell count (HasPetSpells): <empty: documented no-pet-spells return [C_SpellBook.HasPetSpells]>
+pet spell traversal: <empty: HasPetSpells reports no current pet spells>
+### Stable (C_StableInfo; slot 1 = current pet, slots 2.. = stable slots)
+at stable master: false
+stable slots (GetNumStableSlots): 0
+stabled pets (GetNumStablePets): 0
+slot 1 (current pet slot): <not_collected: no PetInfo returned: empty slot or stable data not loaded (not at a stable master) [C_StableInfo.GetStablePetInfo]>
+
+## actionbars  [api ok=148 empty=1 not_read=0]
+### Action slots (1-120; only slots holding an action are listed)
+current action bar page (C_ActionBar.GetActionBarPage): 1
+filled slots: 13 (item 2, spell 11)
+-- slots 1-12
+slot 1: [spell] Tir (spellID 5019)
+slot 2: [spell] Châtiment (spellID 591)
+slot 3: [spell] Mot de l'ombre : Douleur (spellID 589)
+slot 4: [spell] Soins inférieurs (spellID 2052)
+slot 5: [spell] Pêche (spellID 7731)
+slot 6: [spell] Oubli (spellID 586)
+slot 7: [spell] Mot de pouvoir : Bouclier (spellID 17)
+slot 8: [spell] Mot de pouvoir : Robustesse (spellID 1243)
+slot 9: [spell] Rénovation (spellID 139)
+slot 10: [spell] Maître de l'évasion (spellID 20589)
+slot 11: [item] Eau de source (itemID 159)
+slot 12: [item] Morceau de pain rassis (itemID 4540)
+-- slots 61-72
+slot 61: [spell] Éclair déconcertant (spellID 1277455)
+note: slots are grouped by 12 only; the mapping to on-screen bars / stance pages is not verified.
+### Pet bar (GetPetActionInfo, 10 slots; only slots holding an action are listed)
+pet bar: <empty: UnitExists("pet") is false: no pet bar to read [UnitExists]>
+
+## skills  [api ok=28 empty=0 not_read=0]
+skill lines reported: 26
+coverage: complete (26 lines read, 6 groups, no collapsed headers)
+### Compétences de classe [id 7]
+- Discipline 1/1 [id 613 cat 7]
+- Magie de l'ombre 1/1 [id 78 cat 7]
+- Sacré 1/1 [id 56 cat 7]
+### Métiers [id 11]
+- Couture 44/75 [id 2948 cat 11 parent 197]
+- Couture 44/75 [id 197 cat 11]
+- Enchantement 20/75 [id 2940 cat 11 parent 333]
+- Enchantement 20/75 [id 333 cat 11]
+### Compétences secondaires [id 9]
+- Cuisine 111/150 [id 185 cat 9]
+- Cuisine 111/150 [id 2939 cat 9 parent 185]
+- Pêche 110/150 [id 356 cat 9]
+- Pêche 110/150 [id 2943 cat 9 parent 356]
+- Secourisme 1/75 [id 2942 cat 9 parent 129]
+- Secourisme 1/75 [id 129 cat 9]
+### Compétences d’armes [id 6]
+- Baguettes 58/60 [id 228 cat 6]
+- Défense 55/60 [id 95 cat 6]
+  defense modifier shown by the UI (UnitDefenseSkill): 0
+- Mains nues 1/60 [id 162 cat 6]
+- Masse 31/60 [id 54 cat 6]
+### Armures utilisables [id 8]
+- Tissu 1/1 [id 415 cat 8]
+### Langues [id 10]
+- Langue : commun 300/300 [id 98 cat 10]
+- Langue : gnome 300/300 [id 313 cat 10]
+
+## reputation  [api ok=14 empty=1 not_read=0]
+rows: 5
+sort type: 2 (Character)
+legacy reputations shown: true
+watched: <empty: no faction is watched (declared nilable return) [C_Reputation.GetWatchedFactionData]>
+counts: 4 factions, 1 headers, 0 unreadable rows
+completeness: no collapsed header among the rows read
+### Alliance (469)
+- Darnassus (69): standing=5 (Amicale) progress=137/6000 value=3137 range=3000..9000 watched=no atWar=no(toggle=no) active=yes accountWide=no
+- Exilés de Gnomeregan (54): standing=5 (Amicale) progress=4578/6000 value=7578 range=3000..9000 watched=no atWar=no(toggle=no) active=yes accountWide=no
+- Forgefer (47): standing=5 (Amicale) progress=3728/6000 value=6728 range=3000..9000 watched=no atWar=no(toggle=no) active=yes accountWide=no
+- Stormwind (72): standing=5 (Amicale) progress=137/6000 value=3137 range=3000..9000 watched=no atWar=no(toggle=no) active=yes accountWide=no
+
+## currency  [api ok=8 empty=1 not_read=0]
+currency list: <empty: GetCurrencyListSize returned 0 [C_CurrencyInfo.GetCurrencyListSize]>
+### PvP / honor (stat APIs, not entries of the currency list)
+honor: 0
+honor max: 5500
+honor level: 1
+lifetime honorable kills: 0, max PvP rank id 0
+session honorable/dishonorable kills: 0/0
+yesterday honorable/dishonorable kills: 0/0
+PvP rank (faction 2800): level 0/14, points 0/750
+
+## auras  [api ok=4 empty=2 not_read=0]
+(player buffs/debuffs; remaining = expirationTime - GetTime(); fields can be secret in combat)
+### Player buffs (HELPFUL): 2
+- Mot de pouvoir : Robustesse (1243) | 21m 4s left of 1h 0m | source=player | dispel=Magic
+- Bénédiction de puissance (19740) | 36m 26s left of 1h 0m | source=<not provided> | dispel=Magic
+### Player debuffs (HARMFUL): <empty: index 1 returned nil: no HARMFUL auras on player [C_UnitAuras.GetAuraDataByIndex]>
+### Pet auras: <empty: UnitExists("pet") is false: no pet unit [UnitExists]>
+
+## flightpaths  [api ok=0 empty=0 not_read=0]
+flight paths: [stale snapshot captured 2026-11-16 20:02:10 (client local), 10h ago; not a live read]
+### Royaumes de l'est (taxi mapID 1463), captured 2026-11-16 20:02:10 (client local), 10h ago
+known flight points: 18
+- Colline des sentinelles, marche de l'Ouest (4) [unreachable]
+- Comté-du-Lac, les Carmines (5) [unreachable]
+- Forgefer, Dun Morogh (6) [reachable]
+- Port de Menethil, les Paluns (7) [unreachable]
+- Thelsamar, Loch Modan (8) [current]
+- Darkshire, bois de la Pénombre (12) [unreachable]
+- Austrivage, Hillsbrad (14) [unreachable]
+- Refuge de l'Ornière, Arathi (16) [unreachable]
+- Baie-du-Butin, Strangleronce (19) [unreachable]
+- Nid-de-l'Aigle, Les Hinterlands (43) [unreachable]
+- Rempart-du-Néant, Terres foudroyées (45) [unreachable]
+- Camp du Noroît, Maleterres de l'ouest (66) [unreachable]
+- Chapelle de l'Espoir de Lumière, Maleterres de l'est (67) [unreachable]
+- Veille de Morgan, Steppes ardentes (71) [unreachable]
+- Halte du Thorium, Gorge des Vents brûlants (74) [unreachable]
+- zzOLDRiverglades, Farholde Keep (3207) [unreachable]
+- Donjon de Fort-Lointain, rives Claires (3276) [unreachable]
+- Hurlevent, Elwynn (2) [unreachable]
+not yet discovered: 0
+
+## addons  [api ok=13 empty=0 not_read=0]
+installed: 4 | running: 4 (third-party 4, Blizzard_* 0 collapsed) | not running: 0
+### running third-party addons (4)
+- ArmoryForgeExport | "ArmoryForge Export" | v0.2.0-beta | [exporter?]
+- ForeverDungeonJournal | "DungeonJournal" | v2.0.9
+- ForeverCharacterExport | "Forever Character Export" | v0.3.0 | (this addon)
+- OpenMap | v0.8.9
+
+## coverage
+Per-section API results (ok/empty/not_collected/unsupported/restricted/error):
+- character: 66/1/0/0/2/0
+- equipment: 122/0/2/0/0/0
+- bags: 134/0/0/0/0/0
+- bank: 0/0/1/0/0/0
+- quests: 36/1/0/0/0/0
+- talents: 62/0/0/0/0/0
+- spells: 28/0/0/0/0/0
+- pet: 5/3/1/0/0/0
+- actionbars: 148/1/0/0/0/0
+- skills: 28/0/0/0/0/0
+- reputation: 14/1/0/0/0/0
+- currency: 8/1/0/0/0/0
+- auras: 4/2/0/0/0/0
+- flightpaths: 0/0/0/0/0/0
+- addons: 13/0/0/0/0/0
+Unread values (status, API, reason):
+- character: empty GetGuildInfo - IsInGuild returned false
+- character: restricted UnitHealth - API returned a secret or inaccessible value
+- character: restricted UnitPower - API returned a secret or inaccessible value
+- equipment: not_collected GetInventoryItemQuality - API returned no value; readiness/availability unresolved
+- equipment: not_collected GetInventoryItemTexture - API returned no value; readiness/availability unresolved
+- bank: not_collected - - no snapshot stored yet; open the bank once
+- quests: empty C_QuestLog.GetQuestObjectives - API returned an empty objective list for this quest
+- pet: empty - - HasPetSpells reports no current pet spells
+- pet: empty - - current pet unit absent; not a statement about owned pets
+- pet: empty C_SpellBook.HasPetSpells - documented no-pet-spells return
+- pet: not_collected C_StableInfo.GetStablePetInfo - no PetInfo returned: empty slot or stable data not loaded (not at a stable master)
+- actionbars: empty UnitExists - UnitExists("pet") is false: no pet bar to read
+- reputation: empty C_Reputation.GetWatchedFactionData - no faction is watched (declared nilable return)
+- currency: empty C_CurrencyInfo.GetCurrencyListSize - GetCurrencyListSize returned 0
+- auras: empty C_UnitAuras.GetAuraDataByIndex - index 1 returned nil: no HARMFUL auras on player
+- auras: empty UnitExists - UnitExists("pet") is false: no pet unit
+Unknowable from the client (expected gaps):
+- the client cannot list quests you have not accepted or that are available from NPCs (needs a quest database)
+- auction/vendor prices and item market value (no client-side source)
+- other characters, account-wide or server-side data
+- talent/quest/item meaning beyond what the client returns (no guide data bundled)
+- keybinds, macro bodies and UI settings are not collected by this addon (action slot contents are)
+Needs a player action first:
+- bank: open the bank once; the contents are then saved and shown as a stale snapshot
+- flight paths: open a flight master's map once; known nodes are then saved as a stale snapshot
+- played time: arrives by event after login; shown as stale when older than this session
+# end

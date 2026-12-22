@@ -1,0 +1,16 @@
+Armurerie WoW Forever — dossier de test
+=======================================
+
+1. Ouvrir un terminal dans ce dossier (wow-armurerie/).
+2. Lancer l'aperçu :
+       python api/dev_server.py
+   (Python 3.9+ suffit, rien à installer.)
+3. Ouvrir http://127.0.0.1:8000/fiche.html
+4. Coller l'export de l'addon dans le champ, cliquer sur « Afficher la fiche ».
+   Un export d'exemple est fourni : tests/fixtures/export-katet.txt
+
+Lancer les tests :
+       python -m unittest discover -s tests -v
+
+Contenu : CLAUDE.md (cahier des charges complet), api/ (parser, client
+ForeverDB, serveur d'aperçu), public/fiche.html, tests/, scripts/.

@@ -61,6 +61,13 @@ class Api(unittest.TestCase):
         self.assertEqual(d["history_count"], 1)
         self.assertEqual(len(self.c.get("/api/characters").get_json()["characters"]), 1)
 
+    def test_character_suggestions_are_exposed(self):
+        self.signup(self.c, "alice")
+        cid = self.imp(self.c).get_json()["character_id"]
+        data = self.c.get(f"/api/characters/{cid}").get_json()
+        self.assertTrue(any(x["category"] == "talents" for x in data["suggestions"]))
+        self.assertEqual(self.app.test_client().get(f"/api/characters/{cid}").status_code, 401)
+
     def test_same_export_twice_does_not_duplicate_history(self):
         self.signup(self.c, "alice")
         self.imp(self.c)

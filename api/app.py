@@ -24,6 +24,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import parser as P  # noqa: E402
+import suggestions as S
 
 MAX_IMPORT = 500_000
 USERNAME_RE = re.compile(r"^[\w\- ]{3,24}$")
@@ -360,8 +361,9 @@ def create_app(config=None):
         if not c:
             return err("personnage introuvable", 404)
         n = db().execute("SELECT COUNT(*) FROM character_imports WHERE character_id=?", (cid,)).fetchone()[0]
+        parsed = json.loads(c["data_json"])
         return jsonify({**row_summary(c), "can_edit": can_edit(c), "history_count": n,
-                        "parsed": json.loads(c["data_json"])})
+                        "parsed": parsed, "suggestions": S.suggest(parsed)})
 
     @app.get("/api/characters/<int:cid>/history")
     def character_history(cid):

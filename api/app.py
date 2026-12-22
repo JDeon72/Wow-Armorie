@@ -1,11 +1,10 @@
-"""API Flask — étape 2 : comptes, import (avec historique), personnages.
+"""API Flask — comptes, import, historique, suggestions et administration.
 
 Lancer en développement :
     pip install -r requirements.txt
     INVITE_CODE=mon-code ADMIN_USERNAME=moi python api/app.py
 puis http://127.0.0.1:8000/fiche.html (le serveur sert aussi public/).
-Reste à faire (voir CLAUDE.md) : disponibilités, synthèse, donjon, besoins de
-compo, admin complet, ForeverDB.
+Voir VIBE.md pour l’état d’avancement et les prochaines étapes.
 """
 import hashlib
 import hmac
@@ -88,7 +87,7 @@ NEED_STATUS = ("open", "filled")
 
 
 def clean(value, maxlen):
-    """Texte saisi : coupé, espaces normalisés, échappé HTML (CLAUDE.md, section Sécurité)."""
+    """Texte saisi : coupé, espaces normalisés, échappé HTML (VIBE.md, section Sécurité)."""
     import html
     return html.escape(" ".join(str(value if value is not None else "").split())[:maxlen])
 

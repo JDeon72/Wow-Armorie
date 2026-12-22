@@ -1,4 +1,4 @@
-# Armurerie WoW Forever — brief projet pour Claude Code
+# Armurerie WoW Forever — brief projet pour Vibe
 
 ## Contexte
 
@@ -28,7 +28,7 @@ doit être confronté à l'état réel du homelab avant d'agir.
   `proxy-confs` de SWAG et le CLAUDE.md racine du homelab **[à vérifier]**.
   Les modèles dans `deploy/` sont à adapter, pas à copier tels quels.
 - Sous-domaine suggéré : `wow.familledeon.fr` **[à vérifier]**. L'enregistrement
-  DNS OVH est une action manuelle, hors de portée de Claude Code.
+  DNS OVH est une action manuelle, hors de portée de Vibe.
 
 ### Écart volontaire avec le site Corse : authentification
 
@@ -335,7 +335,7 @@ cache périmé si l'API est indisponible, purge du cache à chaque nouveau build
   l'identifiant développeur) et déclarer le domaine du site **[à vérifier
   auprès de ForeverDB : les appels partent du serveur, sans en-tête Origin]**.
 
-**Actions manuelles de l'utilisateur** (hors de portée de Claude Code)
+**Actions manuelles de l'utilisateur** (hors de portée de Vibe)
 1. Se connecter à `https://foreverdb.net/developers` avec Battle.net et
    demander l'accès (usage, e-mail, accord sur le crédit) ; attendre
    l'approbation de ForeverDB.
@@ -515,14 +515,15 @@ prêtresse Alliance, niveau 12, royaume `CAMWOW EU4 Realm 5 PvE`, locale frFR) :
 
 ```
 wow-armurerie/
-  CLAUDE.md
+  VIBE.md
   public/        index.html, css/, js/
-  api/           app.py ✅, parser.py ✅, foreverdb.py ✅, admin.py 🟡 (non testé),
-                 dev_server.py, fdb_adapters.py, suggestions.py, Dockerfile,
+  api/           app.py ✅, parser.py ✅, foreverdb.py ✅, admin.py ✅,
+                 dev_server.py, suggestions.py ✅, fdb_adapters.py, Dockerfile,
                  data/ (SQLite + backups/)
   deploy/        docker-compose.snippet.yml, wow.subdomain.conf.sample
   tests/         fixtures/export-katet.txt, fixtures/foreverdb/ (sonde),
-                 test_parser.py ✅, test_foreverdb.py ✅
+                 test_parser.py ✅, test_foreverdb.py ✅, test_app.py ✅,
+                 test_suggestions.py ✅
   scripts/       probe-foreverdb.py ✅
   docs/          roadmap.md
 ```
@@ -535,21 +536,21 @@ wow-armurerie/
    Katet) et `api/foreverdb.py` + `tests/test_foreverdb.py` (15 tests, sans
    réseau). Lancer : `python -m unittest discover -s tests -v`.
    Ensuite : sonde ForeverDB (section 11), puis `api/fdb_adapters.py`.
-2. ✅ FAIT, testé (79 tests verts au 2026-12-18) : `api/app.py` (comptes,
-   import avec historique et fusion des sections non collectées, personnages,
-   rôles, joueurs, disponibilités, synthèse, donjon, besoins de compo) et
-   `tests/test_app.py`. Migrations automatiques (`MIGRATIONS` + `init_db()`).
-   Décision : sur l'onglet Donjon, tout joueur connecté peut placer ou retirer
-   un personnage éligible (pas seulement le propriétaire).
-3. 🟡 ÉCRIT, NON EXÉCUTÉ : `api/admin.py` (comptes, réglages, modération,
-   zone dangereuse avec sauvegarde auto, sauvegarde/restauration, audit),
-   `/api/addon`, `/api/tips`, `/api/change-password`, réglages en table
-   `settings` (invite_code, registration_open, max_import, limites de
-   connexion, addon_*), 8 tests ajoutés dans `tests/test_app.py`.
-   À faire : lancer les tests et corriger. Point à surveiller : la
-   restauration écrit dans la connexion de la requête (`src.backup(db())`) ;
-   en cas de « database is locked », utiliser une connexion dédiée.
-4. Suggestions d'amélioration (`api/suggestions.py`) : à faire.
+2. ✅ FAIT, testé : `api/app.py` (comptes, import avec historique et fusion
+   des sections non collectées, personnages, rôles, joueurs, disponibilités,
+   synthèse, donjon, besoins de compo) et `tests/test_app.py`. Migrations
+   automatiques (`MIGRATIONS` + `init_db()`). Décision : sur l'onglet Donjon,
+   tout joueur connecté peut placer ou retirer un personnage éligible (pas
+   seulement le propriétaire).
+3. ✅ TESTÉ : `api/admin.py` (comptes, réglages, modération, zone dangereuse
+   avec sauvegarde auto, sauvegarde/restauration, audit), `/api/addon`,
+   `/api/tips` et `/api/change-password`. Les tests d’administration sont dans
+   `tests/test_app.py`. Point à surveiller : la restauration écrit dans la
+   connexion de la requête (`src.backup(db())`) ; en cas de « database is
+   locked », utiliser une connexion dédiée.
+4. ✅ FAIT pour les règles locales : `api/suggestions.py` (équipement, métiers,
+   points de talent), exposé par `GET /api/characters/<id>` et testé dans
+   `tests/test_suggestions.py`. L’enrichissement ForeverDB reste à faire.
 5. Historique : routes `series`, `diff` (la table `character_imports` et la
    route `history` existent déjà) : à faire.
 6. `api/fdb_adapters.py` + routes `/api/fdb/*` et `/api/characters/<id>/enrichment`

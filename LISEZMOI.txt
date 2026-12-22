@@ -12,5 +12,5 @@ Armurerie WoW Forever — dossier de test
 Lancer les tests :
        python -m unittest discover -s tests -v
 
-Contenu : CLAUDE.md (cahier des charges complet), api/ (parser, client
+Contenu : VIBE.md (cahier des charges complet), api/ (parser, client
 ForeverDB, serveur d'aperçu), public/fiche.html, tests/, scripts/.

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche personnage — aperçu de l'export</title>
+<style>
+:root{--bg:#0b1020;--card:#141b30;--line:#26304f;--tx:#e6e9f2;--mu:#8e98b8;--ac:#f5c542}
+@media(prefers-color-scheme:light){:root{--bg:#f3f4f8;--card:#fff;--line:#d5d9e6;--tx:#1b2033;--mu:#5d6788;--ac:#9a6b00}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,sans-serif;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}
+main{max-width:1000px;margin:auto}h1,h2,h3,h4{margin:.2em 0}small,.mu{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+textarea{width:100%;height:90px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px monospace}
+button{background:var(--ac);color:#111;border:0;border-radius:6px;padding:7px 14px;font-weight:600;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-top:10px}
+.tabs button{background:none;color:var(--mu);border-radius:6px 6px 0 0;font-weight:500}.tabs button.on{color:var(--tx);border-bottom:2px solid var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.eq{display:grid;grid-template-columns:1fr 1fr;gap:6px}.slot{border:1px solid var(--line);border-radius:6px;padding:6px 8px;display:flex;flex-direction:column;min-height:52px}
+.slot.empty b{color:var(--mu);font-weight:400}.warn{color:#ff8a4c}.miss{color:var(--mu);font-style:italic}
+.row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding:2px 0}
+.bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin:2px 0 6px}.bar i{display:block;height:100%;background:var(--ac)}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-size:12px;margin-right:4px}
+ul{margin:4px 0;padding-left:18px}.err{color:#ff6b6b}
+</style></head><body><main>
+<div class="card"><b>Coller l'export de l'addon</b> <small>(ForeverCharacterExport)</small>
+<textarea id="in" placeholder="# ForeverCharacterExport 0.3.0 | WoW …"></textarea>
+<p><button id="go">Afficher la fiche</button> <span id="err" class="err"></span></p></div>
+<div id="out"></div>
+<p class="mu"><small>Données de jeu enrichies par <a href="https://foreverdb.net" rel="noopener">Data from ForeverDB.net</a> lorsque l'intégration est active.</small></p>
+</main><script>
+const QC=['#9d9d9d','#fff','#1eff00','#0070dd','#a335ee','#ff8000'];
+const CC={PRIEST:'#ffffff',WARRIOR:'#c69b6d',MAGE:'#3fc7eb',ROGUE:'#fff468',DRUID:'#ff7c0a',HUNTER:'#aad372',SHAMAN:'#0070dd',PALADIN:'#f48cba',WARLOCK:'#8788ee'};
+const MISS={empty:'vide',not_collected:'non collecté',restricted:'restreint',unsupported:'non supporté',error:'erreur'};
+function h(t,a,...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='class')e.className=v;else if(x==='style')e.style.cssText=v;else e.setAttribute(x,v)}for(const c of k.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+const miss=v=>v&&typeof v==='object'&&'_missing' in v;
+function fmt(v){if(miss(v))return h('span',{class:'miss',title:v.reason||''},MISS[v._missing]||v._missing);if(v==null)return '—';if(typeof v==='boolean')return v?'oui':'non';
+ if(typeof v==='object')return 'effective' in v?v.effective+(v.posBuff?' (+'+v.posBuff+')':''):Object.entries(v).map(([k,x])=>k+' '+x).join(' · ');return typeof v==='number'&&!Number.isInteger(v)?v.toFixed(2):String(v)}
+const bar=(c,m)=>h('div',{class:'bar'},h('i',{style:'width:'+(m?Math.min(100,100*c/m):0)+'%'}));
+const row=(a,b)=>h('div',{class:'row'},h('span',{},a),h('b',{},fmt(b)));
+const money=c=>c==null?'—':Math.floor(c/10000)+' po '+Math.floor(c/100)%100+' pa '+c%100+' pc';
+const dur=s=>s>=3600?Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min':Math.floor(s/60)+' min';
+
+const LEFT=['HeadSlot','NeckSlot','ShoulderSlot','BackSlot','ChestSlot','ShirtSlot','TabardSlot','WristSlot'];
+const RIGHT=['HandsSlot','WaistSlot','LegsSlot','FeetSlot','Finger0Slot','Finger1Slot','Trinket0Slot','Trinket1Slot'];
+const BOTTOM=['MainHandSlot','SecondaryHandSlot','RangedSlot'];
+function slot(d,n){const s=d.equipment.slots.find(x=>x.slot_name===n);if(!s)return h('div',{class:'slot empty'},n);
+ const it=s.item&&!miss(s.item)?s.item:null;
+ return h('div',{class:'slot'+(it?'':' empty')},h('small',{},s.label),h('b',{style:it?'color:'+QC[s.quality??1]:''},it?it.name:'vide'),
+  it&&h('small',{},'niv. objet '+(s.ilvl??'?'),s.durability&&[' · durabilité ',h('span',{class:s.durability.pct<50?'warn':''},s.durability.pct+' %')]))}
+
+const TABS=[
+['fiche','Fiche',d=>{const c=d.character,f=c.fields,e=d.equipment.computed,box=h('div');
+ box.append(h('div',{class:'grid'},
+  h('div',{class:'card'},h('h3',{},'Équipement'),h('div',{class:'eq'},h('div',{},LEFT.map(n=>slot(d,n))),h('div',{},RIGHT.map(n=>slot(d,n)))),h('div',{class:'eq',style:'margin-top:6px'},BOTTOM.map(n=>slot(d,n))),
+   h('p',{class:'mu'},'Équipé '+e.equipped+'/'+e.total_slots+' · niveau d\'objet moyen '+(e.avg_ilvl??'—')+' · durabilité la plus basse '+(e.lowest_durability_pct??'—')+' %')),
+  h('div',{class:'card'},h('h3',{},'Statistiques'),
+   Object.entries(c.primary_stats).map(([k,v])=>row({strength:'Force',agility:'Agilité',stamina:'Endurance',intellect:'Intelligence',spirit:'Esprit'}[k]||k,v)),
+   [['Vie max',c.vitals.health_max],['Vie',c.vitals.health],['Mana max',c.vitals.power_max],['Armure',f.armor],['Défense',f['defense skill']],['Esquive %',f.dodge],['Critique mêlée %',f['crit melee']],['Critique sorts %',f['crit spell']],['Critique distance %',f['crit ranged']],['Soins (sorts)',f['spell healing']],['Régén. mana /s',f['mana regen']&&f['mana regen'].base]].map(([a,b])=>row(a,b)),
+   h('h4',{},'Progression'),row('XP',c.xp?c.xp.current+' / '+c.xp.max+' ('+c.xp.pct+' %)':null),row('Temps de jeu',c.played.total&&c.played.total.seconds!=null?dur(c.played.total.seconds):c.played.total),row('Argent',money(c.money_copper)),
+   row('Zone',c.location.zone+(c.location.subzone?' — '+c.location.subzone:'')),row('Guilde',c.guild.in_guild?c.guild.name:'aucune')))); return box}],
+['sacs','Sacs',d=>{const b=d.bags;return h('div',{class:'card'},h('h3',{},'Sacs'),row('Emplacements libres',b.slots?b.slots.free+' / '+b.slots.total:null),
+ h('div',{class:'grid'},h('div',{},b.items.slice().sort((x,y)=>x.name.localeCompare(y.name,'fr')).map(i=>row(i.name,'× '+i.count))),
+ h('div',{},h('h4',{},'Contenants'),b.bags.filter(x=>x.id>=0).map(x=>row(x.bag_item?x.bag_item.name:x.name,x.free+' libres / '+x.size)),h('h4',{},'Banque'),h('p',{},fmt(d.bank&&d.bank._missing?d.bank:'instantané présent')))))}],
+['metiers','Métiers',d=>{const s=d.skills,g=(t,l)=>h('div',{class:'card'},h('h3',{},t),l.length?l.map(k=>h('div',{},row(k.name,k.rank+' / '+k.max),bar(k.rank,k.max))):h('p',{class:'mu'},'aucun'));
+ return h('div',{class:'grid'},g('Métiers',s.professions),g('Compétences secondaires',s.secondary),g('Armes',s.weapons),g('Langues',s.languages))}],
+['talents','Talents & sorts',d=>{const t=d.talents,p=t.points;return h('div',{class:'grid'},
+ h('div',{class:'card'},h('h3',{},'Talents'),row('Points dépensés',p&&p.spent),row('Points disponibles',p&&p.available),h('h4',{},'Talents achetés'),t.purchased.length?t.purchased.map(x=>row(x.name,'rang '+x.rank+'/'+x.max_rank)):h('p',{class:'mu'},'aucun')),
+ h('div',{class:'card'},h('h3',{},'Sorts ('+d.spells.total+')'),d.spells.groups.map(g=>h('div',{},h('h4',{},g.name),h('p',{},g.spells.map(x=>x.name+(x.rank?' r'+x.rank:'')+(x.passive?' (passif)':'')).join(' · '))))))}],
+['quetes','Quêtes',d=>{const q=d.quests;return h('div',{class:'card'},h('h3',{},'Journal de quêtes'),row('Emplacements',q.slots?q.slots.used+' / '+q.slots.max:null),row('Quêtes terminées',q.completed_ids.length),
+ q.log.map(z=>h('div',{},h('h4',{},z.zone),h('ul',{},z.quests.map(x=>h('li',{},h('b',{},x.title),' — niv. '+x.level+' · ',x.ready_to_turn_in?h('span',{style:'color:#1eff00'},'à rendre'):x.status,
+  Array.isArray(x.objectives)&&x.objectives.length?h('ul',{},x.objectives.map(o=>h('li',{style:o.done?'text-decoration:line-through':''},o.text))):null)))))) }],
+['rep','Réputations',d=>h('div',{class:'card'},h('h3',{},'Réputations'),d.reputation.groups.map(g=>h('div',{},h('h4',{},g.name),g.factions.map(f=>h('div',{},row(f.name,f.standing_label+' — '+f.progress+' / '+f.progress_max),bar(f.progress,f.progress_max))))))]];
+
+function show(r){const d=r.parsed,i=d.character.identity,m=d.meta,out=document.getElementById('out');out.innerHTML='';
+ const col=CC[i.class.token]||'var(--tx)';
+ out.append(h('div',{class:'card'},h('h2',{style:'color:'+col},i.name),h('div',{},'Niveau '+i.level+' · '+i.race.name+' · '+i.class.name+' · '+i.faction),h('small',{},i.realm),
+  h('p',{},h('span',{class:'badge'},'addon '+(m.addon_version||'?')),h('span',{class:'badge'},'WoW '+(m.game_version||'?')+' (build '+(m.build||'?')+')'),h('span',{class:'badge'},'exporté le '+(m.captured||'?')),!m.complete&&h('span',{class:'badge warn'},'export incomplet')),
+  d.warnings.length?h('details',{},h('summary',{class:'warn'},d.warnings.length+' avertissement(s)'),h('ul',{},d.warnings.map(w=>h('li',{},w)))):null));
+ const tabs=h('div',{class:'tabs'}),body=h('div');out.append(tabs,body);
+ const pick=id=>{[...tabs.children].forEach(b=>b.classList.toggle('on',b.dataset.id===id));body.innerHTML='';try{body.append(TABS.find(t=>t[0]===id)[2](d))}catch(e){body.append(h('p',{class:'err'},'Affichage impossible : '+e.message))}};
+ TABS.forEach(t=>{const b=h('button',{'data-id':t[0]},t[1]);b.onclick=()=>pick(t[0]);tabs.append(b)});pick('fiche')}
+
+document.getElementById('go').onclick=async()=>{const err=document.getElementById('err');err.textContent='';
+ try{const res=await fetch('/api/preview',{method:'POST',headers:{'Content-Type':'text/plain'},body:document.getElementById('in').value});
+  const j=await res.json();if(!res.ok)throw new Error(j.error||res.status);show(j)}catch(e){err.textContent=e.message}};
+</script></body></html>

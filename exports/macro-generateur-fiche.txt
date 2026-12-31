@@ -1,0 +1,463 @@
+Option Explicit
+
+Public Sub GenererFiche()
+    Dim inputFile As Variant
+    Dim wbOut As Workbook
+    Dim ws As Worksheet
+    Dim wsRaw As Worksheet
+    Dim wsPers As Worksheet
+    Dim wsStats As Worksheet
+    Dim wsEquip As Worksheet
+    Dim wsFiche As Worksheet
+    Dim fileNo As Long
+    Dim lineNo As Long
+    Dim rawLine As String
+    Dim trimmed As String
+    Dim section As String
+    Dim subsection As String
+    Dim key As String
+    Dim value As String
+    Dim currentSlot As String
+    Dim outputFolder As String
+    Dim outputFile As String
+    Dim captured As String
+    Dim addonVersion As String
+    Dim nomPerso As String
+    Dim royaume As String
+    Dim racePerso As String
+    Dim classePerso As String
+    Dim factionPerso As String
+    Dim niveauPerso As String
+    Dim p As Long
+
+    On Error GoTo GestionErreur
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+
+    inputFile = Application.GetOpenFilename(Title:="Charger thyphen.txt ou un autre export texte", FileFilter:="Fichiers texte (*.txt),*.txt,Tous les fichiers (*.*),*.*", MultiSelect:=False)
+    If inputFile = False Then GoTo Sortie
+
+    fileNo = FreeFile
+    Open CStr(inputFile) For Input As #fileNo
+
+    Set wbOut = Workbooks.Add
+    For Each ws In ThisWorkbook.Worksheets
+        If ws.CodeName <> "Generator" And ws.Name <> ("G" & Chr(233) & "n" & Chr(233) & "rateur") Then
+            ws.Copy Before:=wbOut.Worksheets(wbOut.Worksheets.Count)
+        End If
+    Next ws
+    Application.DisplayAlerts = False
+    wbOut.Worksheets(1).Delete
+    Application.DisplayAlerts = True
+
+    Set wsRaw = wbOut.Worksheets("Donn" & Chr(233) & "es brutes")
+    Set wsPers = wbOut.Worksheets("Personnage")
+    Set wsStats = wbOut.Worksheets("Statistiques")
+    Set wsEquip = wbOut.Worksheets(Chr(201) & "quipement")
+    Set wsFiche = wbOut.Worksheets("Fiche personnage")
+
+    wsRaw.Cells.ClearContents
+    wsRaw.Range("A1").Value = "Ligne"
+    wsRaw.Range("B1").Value = "Contenu"
+    lineNo = 0
+    section = ""
+    subsection = ""
+    currentSlot = ""
+
+    Do While Not EOF(fileNo)
+        Line Input #fileNo, rawLine
+        lineNo = lineNo + 1
+        wsRaw.Cells(lineNo + 1, 1).Value = lineNo
+        wsRaw.Cells(lineNo + 1, 2).Value = rawLine
+        trimmed = Trim$(rawLine)
+
+        If Left$(trimmed, 3) = "## " Then
+            section = Trim$(Mid$(trimmed, 4))
+            p = InStr(section, " ")
+            If p > 0 Then section = Left$(section, p - 1)
+            subsection = ""
+            currentSlot = ""
+        ElseIf Left$(trimmed, 3) = "-- " Then
+            subsection = Trim$(Mid$(trimmed, 4))
+        ElseIf Left$(trimmed, 11) = "# captured " Then
+            captured = Trim$(Mid$(trimmed, 12))
+        ElseIf Left$(trimmed, 24) = "# ForeverCharacterExport" Then
+            addonVersion = Trim$(Mid$(trimmed, 25))
+            p = InStr(addonVersion, " ")
+            If p > 0 Then addonVersion = Left$(addonVersion, p - 1)
+        ElseIf section = "character" Then
+            p = InStr(rawLine, ": ")
+            If p > 0 Then
+                key = Trim$(Left$(rawLine, p - 1))
+                value = Trim$(Mid$(rawLine, p + 2))
+                If subsection = "primary stats" Or subsection = "attack and armor" Then
+                    MajStatistique wsStats, key, value
+                Else
+                    MajPersonnage wsPers, key, value, nomPerso, royaume, racePerso, classePerso, factionPerso, niveauPerso
+                End If
+            End If
+        ElseIf section = "equipment" Then
+            If Left$(rawLine, 1) <> " " And InStr(rawLine, ": ") > 0 Then
+                p = InStr(rawLine, ": ")
+                currentSlot = Trim$(Left$(rawLine, p - 1))
+                MajEquipmentItem wsEquip, currentSlot, Trim$(Mid$(rawLine, p + 2))
+            Else
+                Select Case True
+                    Case InStr(trimmed, "Stats:") = 1
+                        MajEquipmentStats wsEquip, currentSlot, Apres(trimmed, ":")
+                    Case InStr(trimmed, "Enchant") = 1
+                        MajEquipmentEnchant wsEquip, currentSlot, Apres(trimmed, ":")
+                    Case InStr(trimmed, "Niveau") = 1
+                        MajEquipmentRequired wsEquip, currentSlot, trimmed
+                    Case InStr(trimmed, "Li") = 1
+                        MajEquipmentLinked wsEquip, currentSlot
+                    Case InStr(trimmed, "Modifiers:") = 1
+                        MajEquipmentModifiers wsEquip, currentSlot, Apres(trimmed, ":")
+                    Case Len(trimmed) > 0
+                        MajEquipmentDetail wsEquip, currentSlot, trimmed
+                End Select
+            End If
+        End If
+    Loop
+    Close #fileNo
+    fileNo = 0
+
+    MajFicheIdentite wsFiche, nomPerso, royaume, racePerso, classePerso, factionPerso, niveauPerso
+    MajFicheEquipment wsFiche, wsEquip
+    MajFicheStats wsFiche, wsStats
+    If captured <> "" Then
+        wsFiche.Range("A54").Value = "Source : " & captured & " - ForeverCharacterExport " & addonVersion
+    End If
+
+    outputFolder = ThisWorkbook.Path
+    If outputFolder = "" Then
+        outputFolder = Left$(CStr(inputFile), InStrRev(CStr(inputFile), "\") )
+    End If
+    outputFile = outputFolder & Application.PathSeparator & "fiche-thyphen-forever.xlsx"
+
+    Application.DisplayAlerts = False
+    If Dir(outputFile) <> "" Then Kill outputFile
+    wbOut.SaveAs Filename:=outputFile, FileFormat:=51
+    Application.DisplayAlerts = True
+    wbOut.Close False
+
+    MsgBox "Fichier genere : " & outputFile, vbInformation
+
+Sortie:
+    On Error Resume Next
+    If fileNo <> 0 Then Close #fileNo
+    Application.DisplayAlerts = True
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    Exit Sub
+
+GestionErreur:
+    MsgBox "Erreur : " & Err.Description, vbExclamation
+    Resume Sortie
+End Sub
+
+Private Sub MajPersonnage(ByVal ws As Worksheet, ByVal key As String, ByVal value As String, ByRef nom As String, ByRef royaume As String, ByRef race As String, ByRef classe As String, ByRef faction As String, ByRef niveau As String)
+    Select Case key
+        Case "name"
+            nom = value
+            EcrireChamp ws, "Nom", value
+        Case "realm"
+            royaume = Avant(value, " (from")
+            EcrireChamp ws, "Royaume", value
+        Case "race"
+            race = Avant(value, " (")
+            EcrireChamp ws, "Race", race
+        Case "class"
+            classe = Avant(value, " (")
+            EcrireChamp ws, "Classe", classe
+        Case "faction"
+            faction = Avant(value, " (")
+            EcrireChamp ws, "Faction", faction
+        Case "level"
+            niveau = value
+            EcrireChamp ws, "Niveau", Val(value)
+        Case "game locale"
+            EcrireChamp ws, "Locale", value
+        Case "xp"
+            EcrireChamp ws, "XP", value
+        Case "rested xp"
+            EcrireChamp ws, "XP restante", value
+        Case "money"
+            EcrireChamp ws, "Argent", value
+        Case "money (raw copper)"
+            EcrireChamp ws, "Argent (cuivre)", Val(value)
+        Case "zone"
+            EcrireChamp ws, "Zone", value
+        Case "subzone"
+            EcrireChamp ws, "Sous-zone", value
+        Case "map position"
+            EcrireChamp ws, "Position", value
+        Case "bind location (hearthstone)"
+            EcrireChamp ws, "Point de ralliement", value
+        Case "health max"
+            EcrireChamp ws, "Vie max", Val(value)
+        Case "primary power max"
+            EcrireChamp ws, "Mana max", Val(value)
+        Case "played total"
+            EcrireChamp ws, "Temps de jeu total", value
+        Case "played this level"
+            EcrireChamp ws, "Temps de jeu au niveau", value
+        Case "in guild"
+            If value = "true" Then
+                EcrireChamp ws, "Dans une guilde", "Oui"
+            Else
+                EcrireChamp ws, "Dans une guilde", "Non"
+            End If
+    End Select
+End Sub
+
+Private Sub MajStatistique(ByVal ws As Worksheet, ByVal key As String, ByVal value As String)
+    Dim r As Long
+    Dim v As String
+    r = TrouverLigne(ws, 2, key)
+    If r = 0 Then Exit Sub
+    ws.Cells(r, 3).Value = value
+    v = TokenApres(value, "effective=")
+    If v <> "" Then ws.Cells(r, 4).Value = Val(v)
+    v = TokenApres(value, "base=")
+    If v <> "" Then ws.Cells(r, 5).Value = Val(v)
+    v = TokenApres(value, "posBuff=")
+    If v <> "" Then ws.Cells(r, 6).Value = Val(v)
+    v = TokenApres(value, "negBuff=")
+    If v <> "" Then ws.Cells(r, 7).Value = Val(v)
+    If ws.Cells(r, 5).Value = "" Then
+        v = TokenApres(value, "baseline=")
+        If v <> "" Then ws.Cells(r, 5).Value = Val(v)
+    End If
+End Sub
+
+Private Sub MajEquipmentItem(ByVal ws As Worksheet, ByVal slot As String, ByVal rest As String)
+    Dim r As Long
+    Dim p As Long
+    Dim q As Long
+    Dim nom As String
+    Dim identifiant As String
+    Dim dur As String
+    Dim typePart As String
+    Dim qPart As String
+    r = TrouverLigne(ws, 1, slot)
+    If r = 0 Then Exit Sub
+
+    p = InStr(rest, " (")
+    If p > 0 Then
+        nom = Left$(rest, p - 1)
+        q = InStr(p + 2, rest, ")")
+        If q > 0 Then identifiant = Mid$(rest, p + 2, q - p - 2)
+    Else
+        nom = rest
+    End If
+    ws.Cells(r, 2).Value = nom
+    If identifiant <> "" Then ws.Cells(r, 3).Value = Val(identifiant)
+    ws.Cells(r, 4).Value = Val(TokenApres(rest, "quality="))
+    qPart = Apres(rest, "quality=")
+    ws.Cells(r, 5).Value = Entre(qPart, "(", ")")
+    ws.Cells(r, 6).Value = Val(TokenApres(rest, "ilvl="))
+
+    dur = TokenApres(rest, "durability=")
+    If dur <> "" Then
+        p = InStr(dur, "/")
+        If p > 0 Then
+            ws.Cells(r, 7).Value = Val(Left$(dur, p - 1))
+            ws.Cells(r, 8).Value = Val(Mid$(dur, p + 1))
+        End If
+        ws.Cells(r, 9).Value = Val(Entre(Apres(rest, "durability="), "(", ")"))
+    End If
+
+    typePart = Apres(rest, "type=")
+    ws.Cells(r, 10).Value = typePart
+    p = InStr(typePart, "INVTYPE_")
+    If p > 0 Then ws.Cells(r, 11).Value = PremierMot(Mid$(typePart, p))
+End Sub
+
+Private Sub MajEquipmentStats(ByVal ws As Worksheet, ByVal slot As String, ByVal value As String)
+    Dim r As Long
+    r = TrouverLigne(ws, 1, slot)
+    If r > 0 Then ws.Cells(r, 12).Value = value
+End Sub
+
+Private Sub MajEquipmentEnchant(ByVal ws As Worksheet, ByVal slot As String, ByVal value As String)
+    Dim r As Long
+    value = Replace(value, "Endurance +3 et Armure +24", "STA +3 et Armor +24")
+    r = TrouverLigne(ws, 1, slot)
+    If r > 0 Then ws.Cells(r, 13).Value = value
+End Sub
+
+Private Sub MajEquipmentRequired(ByVal ws As Worksheet, ByVal slot As String, ByVal value As String)
+    Dim r As Long
+    r = TrouverLigne(ws, 1, slot)
+    If r > 0 Then ws.Cells(r, 14).Value = value
+End Sub
+
+Private Sub MajEquipmentLinked(ByVal ws As Worksheet, ByVal slot As String)
+    Dim r As Long
+    r = TrouverLigne(ws, 1, slot)
+    If r > 0 Then ws.Cells(r, 15).Value = "Oui"
+End Sub
+
+Private Sub MajEquipmentModifiers(ByVal ws As Worksheet, ByVal slot As String, ByVal value As String)
+    Dim r As Long
+    r = TrouverLigne(ws, 1, slot)
+    If r > 0 Then ws.Cells(r, 16).Value = value
+End Sub
+
+Private Sub MajEquipmentDetail(ByVal ws As Worksheet, ByVal slot As String, ByVal value As String)
+    Dim r As Long
+    r = TrouverLigne(ws, 1, slot)
+    If r = 0 Then Exit Sub
+    If ws.Cells(r, 17).Value = "" Then
+        ws.Cells(r, 17).Value = value
+    Else
+        ws.Cells(r, 17).Value = ws.Cells(r, 17).Value & " | " & value
+    End If
+End Sub
+
+Private Sub MajFicheIdentite(ByVal ws As Worksheet, ByVal nom As String, ByVal royaume As String, ByVal race As String, ByVal classe As String, ByVal faction As String, ByVal niveau As String)
+    If nom <> "" Then ws.Range("A1").Value = "FICHE PERSONNAGE - " & UCase$(nom) & " (" & UCase$(royaume) & ")"
+    If niveau <> "" Then ws.Range("A3").Value = "Niveau " & niveau & " - " & race & " - " & classe & " - " & faction
+End Sub
+
+Private Sub MajFicheEquipment(ByVal wsFiche As Worksheet, ByVal wsEquip As Worksheet)
+    RemplirLigneFiche wsFiche, 7, 2, "Head", wsEquip
+    RemplirLigneFiche wsFiche, 8, 2, "Neck", wsEquip
+    RemplirLigneFiche wsFiche, 9, 2, "Shoulder", wsEquip
+    RemplirLigneFiche wsFiche, 10, 2, "Back", wsEquip
+    RemplirLigneFiche wsFiche, 11, 2, "Chest", wsEquip
+    RemplirLigneFiche wsFiche, 12, 2, "Shirt", wsEquip
+    RemplirLigneFiche wsFiche, 13, 2, "Tabard", wsEquip
+    RemplirLigneFiche wsFiche, 14, 2, "Wrist", wsEquip
+    RemplirLigneFiche wsFiche, 7, 7, "Hands", wsEquip
+    RemplirLigneFiche wsFiche, 8, 7, "Waist", wsEquip
+    RemplirLigneFiche wsFiche, 9, 7, "Legs", wsEquip
+    RemplirLigneFiche wsFiche, 10, 7, "Feet", wsEquip
+    RemplirLigneFiche wsFiche, 11, 7, "Ring 1", wsEquip
+    RemplirLigneFiche wsFiche, 12, 7, "Ring 2", wsEquip
+    RemplirLigneFiche wsFiche, 13, 7, "Trinket 1", wsEquip
+    RemplirLigneFiche wsFiche, 14, 7, "Trinket 2", wsEquip
+    RemplirLigneFiche wsFiche, 17, 2, "Main hand", wsEquip
+    RemplirLigneFiche wsFiche, 18, 2, "Off hand", wsEquip
+    RemplirLigneFiche wsFiche, 19, 2, "Ranged/Relic", wsEquip
+End Sub
+
+Private Sub RemplirLigneFiche(ByVal wsFiche As Worksheet, ByVal rowFiche As Long, ByVal colFiche As Long, ByVal slot As String, ByVal wsEquip As Worksheet)
+    Dim r As Long
+    Dim nom As String
+    Dim dur As String
+    Dim stats As String
+    Dim ench As String
+    r = TrouverLigne(wsEquip, 1, slot)
+    If r = 0 Then
+        wsFiche.Cells(rowFiche, colFiche).Value = "Vide"
+        wsFiche.Cells(rowFiche, colFiche + 1).Value = "-"
+        wsFiche.Cells(rowFiche, colFiche + 2).Value = "-"
+        Exit Sub
+    End If
+    nom = CStr(wsEquip.Cells(r, 2).Value)
+    If wsEquip.Cells(r, 7).Value <> "" And wsEquip.Cells(r, 8).Value <> "" Then
+        dur = CStr(wsEquip.Cells(r, 7).Value) & "/" & CStr(wsEquip.Cells(r, 8).Value) & " (" & CStr(wsEquip.Cells(r, 9).Value) & " %)"
+    Else
+        dur = "-"
+    End If
+    stats = CStr(wsEquip.Cells(r, 12).Value)
+    If Left$(stats, 1) = "<" Then stats = "-"
+    ench = CStr(wsEquip.Cells(r, 13).Value)
+    If ench <> "" Then stats = stats & " | Enchant" & Chr(233) & " : " & ench
+    wsFiche.Cells(rowFiche, colFiche).Value = nom
+    wsFiche.Cells(rowFiche, colFiche + 1).Value = dur
+    wsFiche.Cells(rowFiche, colFiche + 2).Value = stats
+End Sub
+
+Private Sub MajFicheStats(ByVal wsFiche As Worksheet, ByVal wsStats As Worksheet)
+    Dim r As Long
+    Dim key As String
+    Dim base As Variant
+    Dim effective As Variant
+    For r = 2 To wsStats.Cells(wsStats.Rows.Count, 2).End(xlUp).Row
+        key = CStr(wsStats.Cells(r, 2).Value)
+        base = wsStats.Cells(r, 5).Value
+        effective = wsStats.Cells(r, 4).Value
+        Select Case key
+            Case "strength"
+                If base <> "" Then wsFiche.Cells(23, 3).Value = base
+                If effective <> "" Then wsFiche.Cells(23, 9).Value = effective
+            Case "agility"
+                If base <> "" Then wsFiche.Cells(24, 3).Value = base
+                If effective <> "" Then wsFiche.Cells(24, 9).Value = effective
+            Case "stamina"
+                If base <> "" Then wsFiche.Cells(25, 3).Value = base
+                If effective <> "" Then wsFiche.Cells(25, 9).Value = effective
+            Case "intellect"
+                If base <> "" Then wsFiche.Cells(26, 3).Value = base
+                If effective <> "" Then wsFiche.Cells(26, 9).Value = effective
+            Case "spirit"
+                If base <> "" Then wsFiche.Cells(27, 3).Value = base
+                If effective <> "" Then wsFiche.Cells(27, 9).Value = effective
+            Case "armor"
+                If effective <> "" Then wsFiche.Cells(36, 5).Value = effective
+        End Select
+    Next r
+End Sub
+
+Private Sub EcrireChamp(ByVal ws As Worksheet, ByVal label As String, ByVal value As Variant)
+    Dim r As Long
+    r = TrouverLigne(ws, 1, label)
+    If r > 0 Then ws.Cells(r, 2).Value = value
+End Sub
+
+Private Function TrouverLigne(ByVal ws As Worksheet, ByVal col As Long, ByVal texte As String) As Long
+    Dim r As Long
+    Dim lastRow As Long
+    lastRow = ws.Cells(ws.Rows.Count, col).End(xlUp).Row
+    For r = 1 To lastRow
+        If CStr(ws.Cells(r, col).Value) = texte Then
+            TrouverLigne = r
+            Exit Function
+        End If
+    Next r
+    TrouverLigne = 0
+End Function
+
+Private Function Apres(ByVal texte As String, ByVal marqueur As String) As String
+    Dim p As Long
+    p = InStr(texte, marqueur)
+    If p = 0 Then Exit Function
+    Apres = Trim$(Mid$(texte, p + Len(marqueur)))
+End Function
+
+Private Function Avant(ByVal texte As String, ByVal marqueur As String) As String
+    Dim p As Long
+    p = InStr(texte, marqueur)
+    If p = 0 Then
+        Avant = texte
+    Else
+        Avant = Trim$(Left$(texte, p - 1))
+    End If
+End Function
+
+Private Function Entre(ByVal texte As String, ByVal gauche As String, ByVal droite As String) As String
+    Dim p As Long
+    Dim q As Long
+    p = InStr(texte, gauche)
+    If p = 0 Then Exit Function
+    q = InStr(p + Len(gauche), texte, droite)
+    If q = 0 Then Exit Function
+    Entre = Mid$(texte, p + Len(gauche), q - p - Len(gauche))
+End Function
+
+Private Function PremierMot(ByVal texte As String) As String
+    Dim p As Long
+    texte = Trim$(texte)
+    p = InStr(texte, " ")
+    If p > 0 Then texte = Left$(texte, p - 1)
+    p = InStr(texte, ",")
+    If p > 0 Then texte = Left$(texte, p - 1)
+    PremierMot = texte
+End Function
+
+Private Function TokenApres(ByVal texte As String, ByVal marqueur As String) As String
+    TokenApres = PremierMot(Apres(texte, marqueur))
+End Function
